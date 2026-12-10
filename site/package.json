@@ -1,0 +1,19 @@
+{
+  "name": "orp-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static documentation site for the Open Rails Protocol.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "github-slugger": "2.0.0",
+    "marked": "18.4.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

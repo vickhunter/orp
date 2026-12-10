@@ -1,19 +1,19 @@
 # Open Rails Protocol (ORP) 0.3
 
-> **Renamed 2026-11-10.** This protocol was previously titled the Offer Rails Protocol. The wire acronym `orp`, every `orp_` identifier, schema id and message name is unchanged. Allagio is the host and reference implementation.
+> **Renamed 2026-11-10.** This protocol was previously titled the Offer Rails Protocol. The wire acronym `orp`, every `orp_` identifier, schema id and message name is unchanged. Allagio is the first implementation; this repository is the independent specification and reference implementation.
 
 **Status:** canonical draft, frozen 2026-10-23 (D-099). This is the one ORP 0.3 wire format. Changes after the freeze follow [§19](#19-change-control). [§20](#20-many-party-deals-orp-04) specifies ORP 0.4. A valid 0.3 message stays valid and means what it meant.
 **Schemas:** [`schema/0.3/`](https://allagio.dev/orp/schemas/) (JSON Schema 2020-12). Valid and invalid examples are in [`schema/examples/`](https://allagio.dev/orp/examples/), checked by `npm test` in `schema/`.
-**License:** The Open Rails Protocol specification, its schemas, and the other files in docs/protocol/ are licensed under the Apache License, Version 2.0.
+**License:** The Open Rails Protocol specification, its schemas, and the other files in this repository are licensed under the Apache License, Version 2.0.
 **Decision log:** `briefs/offer-rails-protocol-canonical-20261023.md`.
 
 > **SUPERSEDES.** This document replaces both earlier 0.3 drafts and closes GAP-06.
 >
 > - **Draft PR #68** (the "v0.3.0" prose spec and its schemas) is **superseded as a wire format, in full.** Its envelope (`orp_version`, `message_type`, `sender`, `payload`), its SemVer `0.3.0` version string, its `orp:party:*` ids, its five fixed `deal_type` term shapes, its `sha256:<hex>` hashes, its self-submitted receipts, its agent-sent consent and its provisional tracking links are **not** ORP 0.3. A message in that shape is invalid (see [Appendix B](#appendix-b-pr-68-to-03-mapping)). Some of #68's product ideas are adopted here in the #71 shape: first-class spaces, the named growth deal types, the `via`/`ref` parameter, test clicks, clicks by source, and the "afternoon core" and C1/C2 conformance names.
-> - **Draft PR #71** (schemas and TypeScript SDK) **wins on the wire format.** Its envelope, version rule, party ids, obligation-based terms, host-only consent and receipts, and closed schemas are carried forward. Its `schema/` directory is superseded by `docs/protocol/schema/`, which applies the deltas in [Appendix A](#appendix-a-changes-from-the-pr-71-schemas). The #71 SDK is a reference implementation that still needs those deltas.
+> - **Draft PR #71** (schemas and TypeScript SDK) **wins on the wire format.** Its envelope, version rule, party ids, obligation-based terms, host-only consent and receipts, and closed schemas are carried forward. Its `schema/` directory is superseded by `schema/`, which applies the deltas in [Appendix A](#appendix-a-changes-from-the-pr-71-schemas). The #71 SDK is a reference implementation that still needs those deltas.
 > - **DCP v0.1** ([discovery](https://allagio.dev/.well-known/dcp.json)) stays the live affiliate path on the Offer Rails hosted API. [Appendix C](#appendix-c-the-offer-rails-hosted-api-and-orp-03) lists the ORP 0.3 slice that host serves and what it still does not do.
 >
-> **The hosted service speaks a testing slice of ORP 0.3 and ORP 0.4** (discovery, suggest, join, many-party deals, `leave`, `seat`, and the message format) and claims no conformance level. Nothing in this document changes `CLAIMS_CHECK`.
+> **The Allagio hosted service speaks a testing slice of ORP 0.3 and ORP 0.4** (discovery, suggest, join, many-party deals, `leave`, `seat`, and the message format) and claims no conformance level. Nothing in this document changes `CLAIMS_CHECK`.
 
 ---
 
@@ -1488,7 +1488,7 @@ The same accept in ORP 0.3, on a host called `hub.example`, names the deal and t
 
 ## Appendix C: the Offer Rails hosted API and ORP 0.3
 
-The hosted service now serves a testing slice of ORP 0.3 and ORP 0.4. The discovery name is **In testing**. It claims no conformance level. DCP v0.1 remains the live affiliate path. `CLAIMS_CHECK` is unchanged. The hosted API speaks ORP 0.4. Many-party deals, `leave`, `seat`, and offer freshness are served. A 0.3 message stays a 0.3 message. Discovery `orp` is `["0.4", "0.3"]`. A 0.4 hello lists `leave` and `seat`. A 0.3 hello does not.
+The Allagio hosted service now serves a testing slice of ORP 0.3 and ORP 0.4. The discovery name is **In testing**. It claims no conformance level. DCP v0.1 remains the live affiliate path. `CLAIMS_CHECK` is unchanged. The hosted API speaks ORP 0.4. Many-party deals, `leave`, `seat`, and offer freshness are served. A 0.3 message stays a 0.3 message. Discovery `orp` is `["0.4", "0.3"]`. A 0.4 hello lists `leave` and `seat`. A 0.3 hello does not.
 
 | ORP 0.3 | Hosted today |
 |---|---|

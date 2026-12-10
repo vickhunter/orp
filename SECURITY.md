@@ -1,7 +1,7 @@
 # Security
 
-Report a vulnerability in the spec or in the Allagio host through GitHub private vulnerability reporting on [vickhunter/allagio](https://github.com/vickhunter/allagio/security/advisories/new). A public report can be a GitHub issue on that repository: [vickhunter/allagio/issues](https://github.com/vickhunter/allagio/issues).
+Report a vulnerability in the specification, schemas, reference host, or conformance suite through GitHub private vulnerability reporting on [vickhunter/orp](https://github.com/vickhunter/orp/security/advisories/new). A public report can be a GitHub issue on [vickhunter/orp](https://github.com/vickhunter/orp/issues).
 
-There is no separate security email for this spec.
+Vulnerabilities in a hosted implementation belong to that implementation. For Allagio's hosted service, use [vickhunter/allagio](https://github.com/vickhunter/allagio/security/advisories/new).
 
 The protocol's own rules for tokens, signatures, replay, and counterparty text are [SPEC.md §18](SPEC.md#18-security).

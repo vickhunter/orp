@@ -133,10 +133,10 @@ test('every terms_hash next to its terms is the JCS SHA-256 of those terms', () 
   assert.ok(checked >= 10);
 });
 
-// Every ```json block in docs/protocol/*.md that looks like an ORP document must be valid.
+// Every ```json block in the repository Markdown files that looks like an ORP document must be valid.
 // A block preceded by <!-- orp:invalid --> must be invalid instead, and is checked as a message
 // when its shape is not recognised. <!-- orp:skip --> skips a block.
-test('JSON blocks in docs/protocol/*.md validate', () => {
+test('JSON blocks in the repository Markdown files validate', () => {
   if (!existsSync(specRoot)) return;
   let checked = 0;
   const specFiles = readdirSync(specRoot).filter((name) => name.endsWith('.md')).map((name) => join(specRoot, name));

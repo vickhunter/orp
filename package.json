@@ -32,8 +32,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/vickhunter/allagio.git",
-    "directory": "docs/protocol"
+    "url": "https://github.com/vickhunter/orp.git"
   },
   "scripts": {
     "test": "node --test schema/test/*.test.mjs conformance/test/*.test.mjs"
