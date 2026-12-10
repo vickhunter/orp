@@ -40,7 +40,7 @@ npm ci
 npm test
 ```
 
-It renders the specification, schemas, conformance instructions, SDK notes, governance, and security policy without depending on the Allagio product website.
+It renders the specification, schemas, conformance instructions, SDK notes, governance, and security policy without depending on the Allagio product website. The production build is deployed as the `orp` Cloudflare Workers static-assets site at https://orp.dailystarapp.workers.dev. To redeploy after building, run `npx wrangler@latest deploy --config wrangler.jsonc` from the repository root with Cloudflare credentials.
 
 ## Transport and implementations
 
